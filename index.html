@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Date Invitation</title>
+    <style>
+        body {
+            /* خلفية حمراء هادئة */
+            background-color: #ff4d4d;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden; /* لمنع ظهور شريط التمرير بسبب القلوب */
+            position: relative;
+        }
+
+        /* تنسيق العنوان - خط كبير جداً وأبيض */
+        h1 {
+            color: white;
+            font-size: 50px; /* خط كبير */
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 40px;
+            z-index: 10; /* ليظل فوق القلوب */
+        }
+
+        /* تنسيق عام للأزرار */
+        .button {
+            padding: 20px 40px;
+            font-size: 30px; /* خط الأزرار كبير */
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            border-radius: 50px; /* حواف دائرية */
+            margin: 15px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            z-index: 10;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .button:hover {
+            transform: scale(1.1); /* تكبير بسيط عند الوقوف عليه */
+        }
+
+        /* زرار Yes - أخضر */
+        #yes {
+            background-color: #2ecc71; /* أخضر زاهي */
+            color: white;
+        }
+
+        /* زرار No - أحمر */
+        #no {
+            background-color: #e74c3c; /* أحمر غامق قليلًا ليتضح */
+            color: white;
+            position: absolute;
+            /* الموضع الابتدائي */
+            top: 60%; 
+            left: 50%; 
+            transform: translate(-50%, -50%);
+        }
+
+        /* حاوية الأزرار لوضعها بجانب بعض في البداية */
+        .buttons-container {
+            display: flex;
+            gap: 20px;
+            z-index: 10;
+        }
+
+        /* تأثير القلوب في الخلفية */
+        .heart {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.3); /* قلوب بيضاء شفافة */
+            display: inline-block;
+            height: 30px;
+            margin: 0 10px;
+            position: relative;
+            top: 0;
+            transform: rotate(-45deg);
+            width: 30px;
+            z-index: 1;
+            animation: heart-fall linear infinite;
+        }
+
+        .heart:before,
+        .heart:after {
+            content: "";
+            background-color: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            height: 30px;
+            position: absolute;
+            width: 30px;
+        }
+
+        .heart:before {
+            top: -15px;
+            left: 0;
+        }
+
+        .heart:after {
+            top: 0;
+            left: 15px;
+        }
+
+        @keyframes heart-fall {
+            0% { transform: translateY(-100vh) rotate(-45deg); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(100vh) rotate(-45deg); opacity: 0; }
+        }
+
+    </style>
+</head>
+<body>
+    
+    <div id="hearts-container"></div>
+
+    <h1>Do you want to go on a date with me?</h1>
+    
+    <div style="height: 100px;"></div> <div class="buttons-container">
+        <button id="yes" class="button">Yes</button>
+        <button id="no" class="button">No</button>
+    </div>
+
+    <script>
+        // --- كود تحريك القلوب في الخلفية ---
+        function createHeart() {
+            const container = document.getElementById('hearts-container');
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            
+            // موضع عشوائي أفقي
+            heart.style.left = Math.random() * 100 + "vw";
+            // حجم عشوائي
+            const scale = Math.random() * 0.8 + 0.5;
+            heart.style.transform = `scale(${scale}) rotate(-45deg)`;
+            // سرعة عشوائية
+            heart.style.animationDuration = Math.random() * 3 + 2 + "s";
+            
+            container.appendChild(heart);
+            
+            // حذف القلب بعد انتهاء الأنيميشن
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+        // إنشاء قلب كل فترة
+        setInterval(createHeart, 300);
+
+
+        // --- كود الأزرار الأصلي ---
+        function moveNo() {
+            var noButton = document.getElementById("no");
+            // تغيير طريقة الحساب لضمان بقائه داخل الشاشة
+            var randomX = Math.random() * (window.innerWidth - noButton.offsetWidth);
+            var randomY = Math.random() * (window.innerHeight - noButton.offsetHeight);
+            
+            noButton.style.left = randomX + "px";
+            noButton.style.top = randomY + "px";
+            noButton.style.position = "fixed"; // لضمان التحرك بحرية
+        }
+
+        // ربط الـ Function بالزرار
+        document.getElementById("no").onmouseover = moveNo; // يتحرك عند الوقوف عليه بالماوس
+        document.getElementById("no").onclick = moveNo;     // أو عند الضغط عليه (للموبايل)
+
+        // كود زرار Yes - رسالة من رامي
+        document.getElementById("yes").onclick = function() {
+            // رسالة أكثر جمالاً
+            Swal.fire({
+                title: 'Yay! ❤️',
+                text: 'See you tonight, gorgeous!\n\nFrom your lover Ramyyy',
+                icon: 'success',
+                confirmButtonText: 'Can\'t wait!'
+            });
+            
+            // ملاحظة: لقد أضفت مكتبة SweetAlert2 في الأسفل لجعل الرسالة أجمل.
+            // إذا لم تكن متصلاً بالإنترنت، سيظهر الـ alert العادي.
+        };
+    </script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        // تعديل بسيط لزر اليس لو المكتبة محملتش
+        const originalAlert = window.alert;
+        window.alert = function(message) {
+            if (typeof Swal !== 'undefined') {
+                // الرسالة الأصلية لو رامي عايز يغير
